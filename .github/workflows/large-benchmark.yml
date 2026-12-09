@@ -1,0 +1,24 @@
+name: Large Strassen benchmark
+
+on:
+  push:
+    branches:
+      - large-benchmark-2048
+
+jobs:
+  benchmark-2048:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y build-essential cmake pkg-config libgmp-dev
+      - name: Build
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel
+      - name: Benchmark powers of two through 2048
+        run: ./build/strassen-benchmark --max-size 2048 --digits 32 | tee benchmark-2048.csv
+      - name: Upload benchmark
+        uses: actions/upload-artifact@v4
+        with:
+          name: strassen-benchmark-2048
+          path: benchmark-2048.csv
