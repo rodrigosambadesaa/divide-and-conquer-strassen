@@ -18,8 +18,8 @@ jobs:
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel
       - name: Test
         run: ctest --test-dir build --output-on-failure
-      - name: Benchmark all algorithms through 256
-        run: ./build/algorithm-comparison --max-size 256 --digits 32 > comparison.csv
+      - name: Benchmark all algorithms through 1024
+        run: ./build/algorithm-comparison --max-size 1024 --digits 32 > comparison.csv
       - name: Generate graph and Spanish PDF report
         run: python3 scripts/generate_report.py comparison.csv
       - name: Upload comparison report
