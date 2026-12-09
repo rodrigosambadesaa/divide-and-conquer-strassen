@@ -32,9 +32,24 @@ static void test_identity_sizes(void) {
     }
 }
 
+static void test_alternative_algorithms(void) {
+    BigMatrix *a = matrix_create(8), *b = matrix_create(8);
+    matrix_fill_pattern(a, 40U); matrix_fill_pattern(b, 40U);
+    BigMatrix *reference = strassen_multiply(a, b);
+    BigMatrix *conventional = conventional_multiply(a, b);
+    BigMatrix *blocked = blocked_multiply(a, b, 4U);
+    BigMatrix *winograd = winograd_multiply(a, b);
+    require(matrix_equal(reference, conventional), "convencional coincide con Strassen");
+    require(matrix_equal(reference, blocked), "bloques coincide con Strassen");
+    require(matrix_equal(reference, winograd), "Winograd coincide con Strassen");
+    matrix_destroy(winograd); matrix_destroy(blocked); matrix_destroy(conventional);
+    matrix_destroy(reference); matrix_destroy(b); matrix_destroy(a);
+}
+
 int main(void) {
     test_known_2x2();
     test_identity_sizes();
+    test_alternative_algorithms();
     puts("Todas las pruebas de Strassen han pasado.");
     return EXIT_SUCCESS;
 }
