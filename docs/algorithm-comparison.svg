@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+<rect width="100%" height="100%" fill="white"/>
+<text x="500" y="35" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold">Tiempo de multiplicacion de matrices</text>
+<line x1="80" y1="540" x2="920" y2="540" stroke="#333"/>
+<line x1="80" y1="80" x2="80" y2="540" stroke="#333"/>
+<line x1="80.00" y1="80" x2="80.00" y2="540" stroke="#eee"/>
+<text x="80.00" y="564" text-anchor="middle" font-family="sans-serif" font-size="13">2</text>
+<line x1="173.33" y1="80" x2="173.33" y2="540" stroke="#eee"/>
+<text x="173.33" y="564" text-anchor="middle" font-family="sans-serif" font-size="13">4</text>
+<line x1="266.67" y1="80" x2="266.67" y2="540" stroke="#eee"/>
+<text x="266.67" y="564" text-anchor="middle" font-family="sans-serif" font-size="13">8</text>
+<line x1="360.00" y1="80" x2="360.00" y2="540" stroke="#eee"/>
+<text x="360.00" y="564" text-anchor="middle" font-family="sans-serif" font-size="13">16</text>
+<line x1="453.33" y1="80" x2="453.33" y2="540" stroke="#eee"/>
+<text x="453.33" y="564" text-anchor="middle" font-family="sans-serif" font-size="13">32</text>
+<line x1="546.67" y1="80" x2="546.67" y2="540" stroke="#eee"/>
+<text x="546.67" y="564" text-anchor="middle" font-family="sans-serif" font-size="13">64</text>
+<line x1="640.00" y1="80" x2="640.00" y2="540" stroke="#eee"/>
+<text x="640.00" y="564" text-anchor="middle" font-family="sans-serif" font-size="13">128</text>
+<line x1="733.33" y1="80" x2="733.33" y2="540" stroke="#eee"/>
+<text x="733.33" y="564" text-anchor="middle" font-family="sans-serif" font-size="13">256</text>
+<line x1="826.67" y1="80" x2="826.67" y2="540" stroke="#eee"/>
+<text x="826.67" y="564" text-anchor="middle" font-family="sans-serif" font-size="13">512</text>
+<line x1="920.00" y1="80" x2="920.00" y2="540" stroke="#eee"/>
+<text x="920.00" y="564" text-anchor="middle" font-family="sans-serif" font-size="13">1024</text>
+<polyline points="80.00,521.04 173.33,526.68 266.67,493.81 360.00,442.91 453.33,389.61 546.67,334.99 640.00,280.14 733.33,224.13 826.67,167.65 920.00,111.82" fill="none" stroke="#d95f02" stroke-width="3"/>
+<circle cx="80.00" cy="521.04" r="4" fill="#d95f02"/>
+<circle cx="173.33" cy="526.68" r="4" fill="#d95f02"/>
+<circle cx="266.67" cy="493.81" r="4" fill="#d95f02"/>
+<circle cx="360.00" cy="442.91" r="4" fill="#d95f02"/>
+<circle cx="453.33" cy="389.61" r="4" fill="#d95f02"/>
+<circle cx="546.67" cy="334.99" r="4" fill="#d95f02"/>
+<circle cx="640.00" cy="280.14" r="4" fill="#d95f02"/>
+<circle cx="733.33" cy="224.13" r="4" fill="#d95f02"/>
+<circle cx="826.67" cy="167.65" r="4" fill="#d95f02"/>
+<circle cx="920.00" cy="111.82" r="4" fill="#d95f02"/>
+<polyline points="80.00,520.33 173.33,540.00 266.67,495.75 360.00,444.95 453.33,388.63 546.67,334.20 640.00,278.94 733.33,223.28 826.67,167.20 920.00,111.08" fill="none" stroke="#1b9e77" stroke-width="3"/>
+<circle cx="80.00" cy="520.33" r="4" fill="#1b9e77"/>
+<circle cx="173.33" cy="540.00" r="4" fill="#1b9e77"/>
+<circle cx="266.67" cy="495.75" r="4" fill="#1b9e77"/>
+<circle cx="360.00" cy="444.95" r="4" fill="#1b9e77"/>
+<circle cx="453.33" cy="388.63" r="4" fill="#1b9e77"/>
+<circle cx="546.67" cy="334.20" r="4" fill="#1b9e77"/>
+<circle cx="640.00" cy="278.94" r="4" fill="#1b9e77"/>
+<circle cx="733.33" cy="223.28" r="4" fill="#1b9e77"/>
+<circle cx="826.67" cy="167.20" r="4" fill="#1b9e77"/>
+<circle cx="920.00" cy="111.08" r="4" fill="#1b9e77"/>
+<polyline points="80.00,502.54 173.33,527.94 266.67,495.90 360.00,448.65 453.33,392.73 546.67,338.80 640.00,283.49 733.33,226.18 826.67,168.40 920.00,90.61" fill="none" stroke="#7570b3" stroke-width="3"/>
+<circle cx="80.00" cy="502.54" r="4" fill="#7570b3"/>
+<circle cx="173.33" cy="527.94" r="4" fill="#7570b3"/>
+<circle cx="266.67" cy="495.90" r="4" fill="#7570b3"/>
+<circle cx="360.00" cy="448.65" r="4" fill="#7570b3"/>
+<circle cx="453.33" cy="392.73" r="4" fill="#7570b3"/>
+<circle cx="546.67" cy="338.80" r="4" fill="#7570b3"/>
+<circle cx="640.00" cy="283.49" r="4" fill="#7570b3"/>
+<circle cx="733.33" cy="226.18" r="4" fill="#7570b3"/>
+<circle cx="826.67" cy="168.40" r="4" fill="#7570b3"/>
+<circle cx="920.00" cy="90.61" r="4" fill="#7570b3"/>
+<polyline points="80.00,514.34 173.33,492.53 266.67,451.19 360.00,398.88 453.33,346.26 546.67,292.75 640.00,238.45 733.33,185.12 826.67,133.20 920.00,80.00" fill="none" stroke="#e7298a" stroke-width="3"/>
+<circle cx="80.00" cy="514.34" r="4" fill="#e7298a"/>
+<circle cx="173.33" cy="492.53" r="4" fill="#e7298a"/>
+<circle cx="266.67" cy="451.19" r="4" fill="#e7298a"/>
+<circle cx="360.00" cy="398.88" r="4" fill="#e7298a"/>
+<circle cx="453.33" cy="346.26" r="4" fill="#e7298a"/>
+<circle cx="546.67" cy="292.75" r="4" fill="#e7298a"/>
+<circle cx="640.00" cy="238.45" r="4" fill="#e7298a"/>
+<circle cx="733.33" cy="185.12" r="4" fill="#e7298a"/>
+<circle cx="826.67" cy="133.20" r="4" fill="#e7298a"/>
+<circle cx="920.00" cy="80.00" r="4" fill="#e7298a"/>
+<line x1="90" y1="595" x2="115" y2="595" stroke="#d95f02" stroke-width="4"/>
+<text x="122" y="600" font-family="sans-serif" font-size="13">Convencional</text>
+<line x1="295" y1="595" x2="320" y2="595" stroke="#1b9e77" stroke-width="4"/>
+<text x="327" y="600" font-family="sans-serif" font-size="13">Convencional por bloques</text>
+<line x1="500" y1="595" x2="525" y2="595" stroke="#7570b3" stroke-width="4"/>
+<text x="532" y="600" font-family="sans-serif" font-size="13">Winograd</text>
+<line x1="705" y1="595" x2="730" y2="595" stroke="#e7298a" stroke-width="4"/>
+<text x="737" y="600" font-family="sans-serif" font-size="13">Strassen</text>
+<text x="500" y="618" text-anchor="middle" font-family="sans-serif" font-size="14">Tamano n (escala logaritmica base 2)</text>
+<text x="18" y="310" transform="rotate(-90 18 310)" text-anchor="middle" font-family="sans-serif" font-size="14">Tiempo en segundos (escala logaritmica)</text>
+</svg>

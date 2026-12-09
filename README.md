@@ -45,3 +45,14 @@ docker run --rm strassen-bigint /app/build/strassen-benchmark --max-size 1024 --
 ## GitHub Actions
 
 El workflow instala GMP y CMake, compila en modo Release, ejecuta las pruebas de corrección y ejecuta el benchmark completo hasta `1024×1024`. Los resultados del benchmark quedan guardados como artefacto CSV.
+
+## Comparacion de algoritmos
+
+El proyecto incluye cuatro variantes exactas: convencional, convencional por bloques, Winograd y Strassen. La comparacion reproducible se ejecuta con:
+
+```bash
+./build/algorithm-comparison --max-size 256 --digits 32 > comparison.csv
+python3 scripts/generate_report.py comparison.csv
+```
+
+El script genera una grafica SVG y el informe `output/pdf/informe-evaluacion-algoritmos.pdf`. Los algoritmos con exponentes teoricos inferiores a Strassen no se incluyen como implementaciones practicas porque sus constantes y complejidad hacen que no sean competitivos en estos tamanos.
