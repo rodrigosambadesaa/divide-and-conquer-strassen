@@ -12,11 +12,22 @@ from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import cm
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Flowable, PageBreak
 
 
 COLORS = {"conventional": "#d95f02", "blocked": "#1b9e77", "winograd": "#7570b3", "strassen": "#e7298a"}
 LABELS = {"conventional": "Convencional", "blocked": "Convencional por bloques", "winograd": "Winograd", "strassen": "Strassen"}
+
+FONT_REGULAR = "Helvetica"
+FONT_BOLD = "Helvetica-Bold"
+try:
+    pdfmetrics.registerFont(TTFont("ReportSans", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"))
+    pdfmetrics.registerFont(TTFont("ReportSans-Bold", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"))
+    FONT_REGULAR, FONT_BOLD = "ReportSans", "ReportSans-Bold"
+except OSError:
+    pass
 
 
 def load_csv(path):
@@ -77,7 +88,7 @@ def write_svg(data, path):
 
 
 class ChartFlowable(Flowable):
-    def __init__(self, data, width=17 * cm, height=10 * cm):
+    def __init__(self, data, width=17 * cm, height=7.6 * cm):
         Flowable.__init__(self)
         self.data, self.width, self.height = data, width, height
 
@@ -96,29 +107,39 @@ class ChartFlowable(Flowable):
                 if previous: canvas.line(previous[0], previous[1], x, y)
                 canvas.circle(x, y, 2, stroke=1, fill=1)
                 previous = (x, y)
-        canvas.setFont("Helvetica", 7)
+        canvas.setFont(FONT_REGULAR, 6.5)
         for exponent in range(math.ceil(min_x), math.floor(max_x) + 1):
             x, _ = point(2 ** exponent, max(10 ** min_y, 1e-12)); canvas.drawCentredString(x, margin-12, str(2**exponent))
-        canvas.setFont("Helvetica-Bold", 8); canvas.drawCentredString(self.width/2, self.height-12, "Tiempo de ejecucion: escala logaritmica")
+        canvas.setFont(FONT_BOLD, 7); canvas.drawCentredString(self.width/2, self.height-10, "Tiempo de ejecucion: escala logaritmica")
+        canvas.setFont(FONT_REGULAR, 6)
+        for index, algorithm in enumerate(self.data):
+            x = margin + index * 110
+            color = colors.HexColor(COLORS.get(algorithm, "#333333"))
+            canvas.setStrokeColor(color); canvas.setLineWidth(2); canvas.line(x, 8, x + 12, 8)
+            canvas.setFillColor(colors.black); canvas.drawString(x + 16, 5, LABELS.get(algorithm, algorithm))
 
 
 def generate_pdf(data, output_path):
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     styles = getSampleStyleSheet()
-    styles.add(ParagraphStyle(name="TitleEs", parent=styles["Title"], alignment=TA_CENTER, fontSize=18, leading=22, spaceAfter=12))
+    for style in styles.byName.values():
+        style.fontName = FONT_REGULAR
+    styles["Heading1"].fontName = FONT_BOLD; styles["Heading2"].fontName = FONT_BOLD
+    styles["Title"].fontName = FONT_BOLD
+    styles.add(ParagraphStyle(name="TitleEs", parent=styles["Title"], alignment=TA_CENTER, fontName=FONT_BOLD, fontSize=16, leading=19, spaceAfter=8))
     doc = SimpleDocTemplate(output_path, pagesize=A4, rightMargin=1.6*cm, leftMargin=1.6*cm, topMargin=1.5*cm, bottomMargin=1.5*cm)
-    story = [Paragraph("Evaluacion de algoritmos de multiplicacion de matrices", styles["TitleEs"]), Paragraph("Implementacion en C con enteros arbitrariamente grandes de GMP", styles["Normal"]), Spacer(1, 0.4*cm)]
+    story = [Paragraph("Evaluacion de algoritmos de multiplicacion de matrices", styles["TitleEs"]), Paragraph("Implementacion en C con enteros arbitrariamente grandes de GMP", styles["Normal"]), Spacer(1, 0.2*cm)]
     story.append(Paragraph("Objetivo", styles["Heading2"]))
     story.append(Paragraph("Se comparan la multiplicacion convencional, la variante convencional por bloques, Winograd y Strassen. Todas las implementaciones trabajan con enteros exactos mpz_t y se ejecutan sobre matrices cuadradas de tamano potencia de dos.", styles["BodyText"]))
-    story.append(Spacer(1, 0.25*cm))
+    story.append(Spacer(1, 0.12*cm))
     story.append(Paragraph("Complejidad teorica", styles["Heading2"]))
     story.append(Paragraph("La multiplicacion convencional, la version por bloques y Winograd tienen coste asintotico Theta(n^3). Strassen tiene coste Theta(n^log2(7)), aproximadamente Theta(n^2,807). En esta implementacion el coste real tambien depende del numero de bits de cada entero y de las reservas temporales de GMP.", styles["BodyText"]))
-    story.append(Spacer(1, 0.25*cm)); story.append(ChartFlowable(data)); story.append(Spacer(1, 0.25*cm))
+    story.append(Spacer(1, 0.12*cm)); story.append(ChartFlowable(data)); story.append(Spacer(1, 0.12*cm))
     table_data = [["Algoritmo", "Complejidad", "Ventaja principal", "Coste principal"]]
     table_data += [["Convencional", "O(n^3)", "Simplicidad", "Muchas multiplicaciones"], ["Por bloques", "O(n^3)", "Mejor localidad de cache", "Sigue siendo cubico"], ["Winograd", "O(n^3)", "Reduce multiplicaciones", "Mas sumas y temporales"], ["Strassen", "O(n^2,807)", "Mejor escalabilidad", "Copias, sumas y memoria"]]
     table = Table(table_data, colWidths=[3.0*cm, 2.5*cm, 5.0*cm, 5.0*cm])
-    table.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.HexColor("#25364a")), ("TEXTCOLOR", (0,0), (-1,0), colors.white), ("GRID", (0,0), (-1,-1), 0.3, colors.grey), ("FONTNAME", (0,0), (-1,0), "Helvetica-Bold"), ("FONTSIZE", (0,0), (-1,-1), 8), ("VALIGN", (0,0), (-1,-1), "TOP"), ("ROWBACKGROUNDS", (0,1), (-1,-1), [colors.white, colors.HexColor("#eef3f7")])]))
-    story += [table, Spacer(1, 0.3*cm), Paragraph("Interpretacion", styles["Heading2"]), Paragraph("No existe un mejor, medio y peor caso diferente para estas rutinas: para una matriz valida ejecutan una estructura fija de operaciones. El punto de cruce depende del hardware, del tamano de los enteros y del umbral del caso base. En general, el algoritmo convencional o el bloqueado ganan en tamanos pequenos; Strassen empieza a compensar cuando domina el coste de las multiplicaciones y el tamano es suficientemente grande. Los resultados del CSV son la referencia experimental de esta ejecucion.", styles["BodyText"]), Spacer(1, 0.3*cm), Paragraph("Advertencia", styles["Heading2"]), Paragraph("Los algoritmos avanzados con exponentes teoricos inferiores a 2,807, como Coppersmith-Winograd y sus mejoras, no son una alternativa practica para este proyecto: tienen constantes enormes, son complejos y no suelen superar a Strassen en tamanos ejecutables. Por eso se incluyen comparaciones practicas con algoritmos clasicos y Winograd, no una implementacion academica de esos metodos.", styles["BodyText"])]
+    table.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.HexColor("#25364a")), ("TEXTCOLOR", (0,0), (-1,0), colors.white), ("GRID", (0,0), (-1,-1), 0.3, colors.grey), ("FONTNAME", (0,0), (-1,0), FONT_BOLD), ("FONTNAME", (0,1), (-1,-1), FONT_REGULAR), ("FONTSIZE", (0,0), (-1,-1), 7), ("VALIGN", (0,0), (-1,-1), "TOP"), ("ROWBACKGROUNDS", (0,1), (-1,-1), [colors.white, colors.HexColor("#eef3f7")])]))
+    story += [table, Spacer(1, 0.10*cm), Paragraph("Interpretacion", styles["Heading2"]), Paragraph("Estas rutinas no tienen casos mejor, medio y peor diferentes: para una matriz valida ejecutan una estructura fija. El punto de cruce depende del hardware, del tamano de los enteros y del umbral del caso base. En tamanos pequenos ganan los algoritmos clasicos; Strassen solo compensa cuando la reduccion de multiplicaciones supera sus costes de memoria y temporales. El CSV contiene la medicion reproducible.", styles["BodyText"]), Spacer(1, 0.10*cm), Paragraph("Advertencia", styles["Heading2"]), Paragraph("Coppersmith-Winograd y variantes teoricas posteriores tienen exponentes menores, pero constantes y complejidad enormes; no son practicos para este proyecto. Por eso la comparacion usa algoritmos clasicos, Winograd y Strassen.", styles["BodyText"])]
     doc.build(story)
 
 
