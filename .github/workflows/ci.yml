@@ -1,0 +1,27 @@
+name: CMake and Strassen benchmark
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y build-essential cmake pkg-config libgmp-dev
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+      - name: Benchmark 2 to 1024
+        run: ./build/strassen-benchmark --max-size 1024 --digits 32 | tee benchmark.csv
+      - name: Upload benchmark
+        uses: actions/upload-artifact@v4
+        with:
+          name: strassen-benchmark
+          path: benchmark.csv
